@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>轻哩 LiLite</title>
+<meta name="description" content="在 iPhone 和 iPad 上看 B 站。Swift 原生开发，丝滑流畅。">
+<meta name="theme-color" content="#DDF0FC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="轻哩 LiLite">
+<meta property="og:description" content="在 iPhone 和 iPad 上看 B 站。Swift 原生开发，丝滑流畅。">
+<meta property="og:url" content="https://www.liuliu.life/">
+<meta property="og:image" content="https://www.liuliu.life/img/og.jpg">
+<link rel="canonical" href="https://www.liuliu.life/">
+<link rel="icon" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" as="image" href="img/home.webp">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="l-tri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--p1)"/><stop offset="1" stop-color="var(--p3)"/></linearGradient></defs>
+  {{logo}}
+  {{glyphs}}
+</svg>
+
+<div class="stage" aria-hidden="true">
+  <div class="bg"></div>
+  <div class="stars"></div>
+  <div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="girl">{{mascot}}</div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="轻哩，回到开头"><svg><use href="#qing"/></svg><svg><use href="#li"/></svg></a>
+  <nav><a href="https://t.me/Lilitexxx" target="_blank" rel="noopener">Telegram</a><a href="https://github.com/liuliuya2333/LiLite" target="_blank" rel="noopener">GitHub</a><a href="#get">下载</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="top" data-scene="hero" data-name="开头">
+    <h1 aria-label="轻哩"><svg class="qing"><use href="#qing"/></svg><svg class="li"><use href="#li"/></svg></h1>
+    <p class="say">在 iPhone 和 iPad 上看 B 站。<br>Swift 原生开发，丝滑流畅。</p>
+    <p class="go"><a class="btn" href="https://testflight.apple.com/join/5X64cbk5" target="_blank" rel="noopener">TestFlight</a><a class="btn plain" href="https://github.com/liuliuya2333/LiLite" target="_blank" rel="noopener">GitHub</a></p>
+  </section>
+
+  <section class="scene left" data-scene="home" data-name="首页"><div class="pin"><div class="words">
+    <h2>{{t:打开，/随便看看}}</h2>
+    <p>推荐、热门、分区、番剧、影视，左右一滑就换。用的是系统原生控件，滚动和返回跟 iPhone 自带的 App 一个手感。</p>
+  </div></div></section>
+
+  <section class="scene right" data-scene="video" data-name="播放"><div class="pin"><div class="words">
+    <h2>{{t:点开就播}}</h2>
+    <p>里面有 mpv 和 AVPlayer 两个播放内核，设置里随时切。画质、音轨、合集都在手边，长按画面就加速。</p>
+  </div></div></section>
+
+  <section class="scene wide dark" data-scene="full" data-name="全屏"><div class="pin"><div class="words">
+    <h2>{{t:横过来，/弹幕满屏}}</h2>
+    <p>左边上下滑是亮度，右边是音量，横着滑是进度。嫌弹幕挡画面，就调淡一点，或者屏蔽几个词。</p>
+  </div></div></section>
+
+  <section class="scene left" data-scene="listen" data-name="听视频"><div class="pin"><div class="words">
+    <h2>{{t:锁屏，/接着听}}</h2>
+    <p>把视频当节目听。切到后台、锁上屏幕都不断，有歌词就跟着滚。睡前设个定时，到点自己停。</p>
+  </div></div></section>
+
+  <section class="scene right dark" data-scene="live" data-name="直播"><div class="pin"><div class="words">
+    <h2>{{t:往上一滑，/换一间}}</h2>
+    <p>直播间可以上下翻着看。弹幕、醒目留言、礼物都在，也能缩成小窗，边看边干别的。</p>
+  </div></div></section>
+
+  <section class="scene left" data-scene="comments" data-name="评论"><div class="pin"><div class="words">
+    <h2>{{t:看完，/翻翻评论}}</h2>
+    <p>热评、楼中楼、表情和图片在同一页里看完。按热度排，或者按时间排。</p>
+  </div></div></section>
+
+  <section class="credits dark" data-scene="credits" data-name="片尾">
+    <h2>{{t:片尾}}</h2>
+    <dl>
+      <div><dt>投屏</dt><dd>AirPlay、DLNA</dd></div>
+      <div><dt>字幕</dt><dd>ASS 特效字幕<br>没有字幕的，用 AI 现场听写</dd></div>
+      <div><dt>画质</dt><dd>SDR 转 HDR、补帧</dd></div>
+      <div><dt>离线</dt><dd>存在手机里，没网也能看</dd></div>
+      <div><dt>主题</dt><dd>图标、头图、配色整套换</dd></div>
+      <div><dt>平板</dt><dd>分栏、分屏、台前调度</dd></div>
+      <div><dt>账号</dt><dd>扫码登录，多账号切换</dd></div>
+      <div><dt>备份</dt><dd>WebDAV</dd></div>
+    </dl>
+    <dl>
+      <div><dt>内核与工具</dt><dd><a href="https://mpv.io" target="_blank" rel="noopener">mpv</a><br><a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a><br><a href="https://github.com/libass/libass" target="_blank" rel="noopener">libass</a></dd></div>
+      <div><dt>接口资料</dt><dd><a href="https://github.com/SocialSisterYi/bilibili-API-collect" target="_blank" rel="noopener">bilibili-API-collect</a></dd></div>
+      <div><dt>片中演出</dt><dd>坂本龙一《Merry Christmas Mr. Lawrence》<br><a href="https://www.bilibili.com/video/BV1oK411q7mp" target="_blank" rel="noopener">老treee 上传</a></dd></div>
+    </dl>
+  </section>
+
+  <section class="get" id="get" data-scene="get" data-name="下载">
+    <div class="words">
+      <h2>{{t:装到手机上}}</h2>
+      <ul class="doors">
+        <li><a href="https://testflight.apple.com/join/5X64cbk5" target="_blank" rel="noopener"><b>TestFlight</b><span>testflight.apple.com/join/5X64cbk5</span></a><div class="qr">{{qr}}</div></li>
+        <li><a href="https://github.com/liuliuya2333/LiLite" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/liuliuya2333/LiLite</span></a></li>
+      </ul>
+      <p class="side">自己签名的话，<a href="https://github.com/liuliuya2333/LiLite/releases/latest" target="_blank" rel="noopener">下载最新 IPA</a>，或者把<button type="button" id="copy" data-url="https://github.com/liuliuya2333/LiLite/releases/latest/download/LiLite-source.json">订阅源复制</button>到 AltStore、SideStore 里。需要 iOS 17 以上。</p>
+      <footer>
+        <p><a href="https://t.me/Lilitexxx" target="_blank" rel="noopener">Telegram 群</a>　<a href="https://github.com/liuliuya2333/LiLite/issues" target="_blank" rel="noopener">反馈问题</a></p>
+        <p>轻哩是第三方客户端，与哔哩哔哩官方无关。视频、图片、弹幕和评论的版权归原作者及哔哩哔哩所有。</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="front" aria-hidden="true">
+  <div class="phone"><i class="k1"></i><i class="k2"></i><i class="k3"></i><i class="k4"></i>
+    <div class="screen">
+      <img class="s home" src="img/home.webp" alt="">
+      <img class="s video" src="img/video.webp" alt="">
+      <div class="s black"></div>
+      <div class="s listen"><img src="img/listen.webp" alt="" width="402" height="874"><i></i></div>
+      <div class="pic"><img src="img/frame.webp" alt=""></div>
+      <img class="controls" src="img/controls.webp" alt="">
+      <div class="disc"></div>
+      <img class="s live" src="img/live.webp" alt="">
+      <img class="s comments" src="img/comments.webp" alt="">
+      <div class="island"></div>
+    </div>
+  </div>
+  <canvas class="danmaku"></canvas>
+</div>
+
+<button class="tri" type="button" aria-label="播放这一页">{{play}}<svg class="ticks" viewBox="640 60 290 290"><g fill="none" stroke="var(--p2)" stroke-linecap="round"><path pathLength="1" d="M687 188L716 101" stroke-width="58"/><path pathLength="1" d="M776 247L853 181" stroke-width="54"/><path pathLength="1" d="M822 320L887 310" stroke-width="36"/></g></svg></button>
+
+<div class="player"><button type="button" class="pp" aria-label="播放"><svg viewBox="0 0 24 24"><path class="a" d="M7 5.2v13.6L18.4 12z"/><path class="b" d="M7.2 5h3v14h-3zM13.8 5h3v14h-3z"/></svg></button><div class="bar" role="slider" tabindex="0" aria-label="页面进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="track"></div><output></output></div></div>
+
+<script src="main.js" defer></script>
+</body>
+</html>

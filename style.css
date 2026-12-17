@@ -1,0 +1,171 @@
+:root {
+  --sky: #DDF0FC; --ink: #0B2A66; --soft: #41609A;
+  --line: #0A46CE; --line2: #1C6BEA; --line3: #7FA6EC; --eye: #063A88; --hair: #F1F7FE; --shade: #BFDDF8;
+  --p1: #16D3FF; --p2: #1590FF; --p3: #0A4DFF; --ca: #8FD0FF; --cb: #3E9DF5;
+  --H: 100vh; --pad: clamp(20px, 4vw, 64px);
+  --out: cubic-bezier(.16, 1, .3, 1);
+  color: var(--ink); background: var(--sky);
+  font: 400 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased;
+}
+@supports (height: 100lvh) { :root { --H: 100lvh } }
+.night { --sky:#0C1438; --ink:#EDF3FF; --soft:#A3B4DE; --line:#1552DC; --line2:#2F7BF5; --line3:#6E98EE; --eye:#063A88; --hair:#EEF4FF; --shade:#B9D3F6; --p1:#16D3FF; --p2:#1590FF; --p3:#1F55FF; --ca:#25418F; --cb:#152862; --clip:var(--sky) }
+
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { overflow-x: clip }
+body { overflow-x: clip; background: var(--sky) }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 3px solid var(--p2); outline-offset: 4px; border-radius: 6px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+/* 舞台：背景、云、看板娘在字后面；手机和弹幕在字前面 */
+.stage, .front { position: fixed; inset: 0 0 auto; height: var(--H); overflow: hidden; pointer-events: none }
+.stage { z-index: 0 } .front { z-index: 3 }
+.bg { position: absolute; inset: 0; background: var(--sky) }
+main { position: relative; z-index: 2 }
+.stars { position: absolute; inset: 0; opacity: 0; background-repeat: no-repeat;
+  background-image: radial-gradient(circle, #fff 0 1.4px, transparent 1.8px), radial-gradient(circle, #cfe0ff 0 1px, transparent 1.4px), radial-gradient(circle, #fff 0 1px, transparent 1.4px), radial-gradient(circle, #cfe0ff 0 1.6px, transparent 2px), radial-gradient(circle, #fff 0 1px, transparent 1.4px);
+  background-size: 310px 270px, 230px 310px, 410px 350px, 530px 470px, 170px 390px; background-position: 40px 30px, 120px 90px, 260px 10px, 80px 210px, 10px 160px; background-repeat: repeat }
+.clouds { position: absolute; inset: 0 }
+.clouds i { position: absolute; border-radius: 50%; aspect-ratio: 1; background: linear-gradient(var(--ca), var(--cb) 60%) }
+.clouds i:nth-child(1) { width: 34vmax; left: -15vmax; bottom: -17vmax }
+.clouds i:nth-child(2) { width: 24vmax; left: 10vmax; bottom: -16.5vmax }
+.clouds i:nth-child(3) { width: 30vmax; right: -13vmax; bottom: -13vmax }
+.clouds i:nth-child(4) { width: 25vmax; right: 9vmax; bottom: -18vmax }
+.clouds i:nth-child(5) { width: 20vmax; left: 30vmax; bottom: -15vmax }
+.clouds i:nth-child(6) { width: 22vmax; right: 28vmax; bottom: -16vmax }
+.girl { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform }
+.mascot { display: block; width: 100%; overflow: visible }
+.m-ahoge { transform-origin: 538px 556px; animation: sway 4.2s ease-in-out infinite }
+.m-clip { transform-origin: 700px 660px }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg) } 50% { transform: rotate(7deg) } }
+.m-eyes, .m-smile { transform-box: fill-box; transform-origin: 50% 60%; transition: transform .3s var(--out), opacity .12s }
+.m-smile { opacity: 0; transform: scaleY(.3) }
+.m-blush { transition: opacity .4s; opacity: .85 }
+.happy .m-eyes { opacity: 0; transform: scaleY(.3) } .happy .m-smile { opacity: 1; transform: none }
+.happy .m-blush { opacity: 1 }
+
+/* 顶栏 */
+.nav { position: fixed; z-index: 6; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: calc(18px + env(safe-area-inset-top)) var(--pad) 18px; transition: color .5s; pointer-events: none }
+.night .nav { color: #16233F; --clip: transparent } .nav.dark, .night .nav.dark { color: #fff; --clip: transparent }
+.nav > * { pointer-events: auto; transition: transform .6s var(--out), opacity .4s }
+.nav.gone > * { transform: translateY(-24px); opacity: 0; pointer-events: none }
+.brand { display: flex; gap: 2px } .brand svg { width: 30px; height: 30px }
+.js .nav.top .brand { opacity: 0; transform: translateY(-10px); pointer-events: none }
+.nav nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500 }
+.nav nav a { text-decoration: none; padding: 8px 0; background: linear-gradient(currentColor, currentColor) 0 80%/0 1.5px no-repeat; transition: background-size .5s var(--out) }
+.nav nav a:hover { background-size: 100% 1.5px }
+
+/* 首屏 */
+.hero { position: relative; height: var(--H); min-height: 560px }
+.hero h1 svg { position: absolute; width: var(--z); height: var(--z); top: 17%; overflow: visible; --z: min(23vw, 40vh) }
+.hero .qing { left: 8.5vw } .hero .li { right: 8.5vw }
+.hero .say, .hero .go { position: absolute; top: calc(17% + min(23vw, 40vh) + 2.4vh) }
+.hero .say { left: calc(8.5vw + 1.2vw); font-size: clamp(16px, 1.42vw, 22px); line-height: 1.75; font-weight: 500 }
+.hero .go { right: 8.5vw; width: min(23vw, 40vh); padding: 4px 1.2vw 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px }
+.btn { display: inline-block; padding: 11px 24px; border: 4px solid var(--line); border-radius: 17px; background: #fff; color: var(--line); font-weight: 700; font-size: 18px; line-height: 1.5; text-decoration: none; transition: transform .5s var(--out), background .3s, color .3s }
+.btn:hover { transform: rotate(-2.5deg) scale(1.04); background: var(--line); color: #fff }
+.btn:active { transform: scale(.96); transition-duration: .1s }
+.btn.plain { border-color: transparent; background: none; color: var(--ink); padding-left: 2px; font-weight: 600; text-decoration: underline }
+.btn.plain:hover { transform: none; color: var(--p3) }
+.js .hero h1 path, .js .hero h1 rect { stroke-dasharray: 1 }
+
+/* 标题字 */
+h2 { color: inherit; line-height: 1 }
+h2 .ln { display: flex; height: var(--fs); margin-bottom: calc(var(--fs) * .2) }
+h2 { --fs: clamp(44px, 6vw, 104px) }
+h2 svg { width: var(--fs); height: var(--fs); fill: currentColor; overflow: visible; flex: none }
+h2 svg.comma { margin-right: calc(var(--fs) * -.5) }
+.js h2 svg { opacity: 0; transform: translateY(46%) rotate(5deg); transform-origin: 0 100%; transition: opacity .3s, transform .4s ease-in; }
+.js .on h2 svg { opacity: 1; transform: none; transition: opacity .5s calc(var(--i) * 45ms), transform 1.1s var(--out) calc(var(--i) * 45ms) }
+.js .scene p { opacity: 0; transform: translateY(18px); transition: opacity .3s, transform .4s }
+.js .scene.on p { opacity: 1; transform: none; transition: opacity .9s .28s, transform 1.2s var(--out) .28s }
+
+/* 六幕 */
+.scene { height: calc(var(--H) * 1.75) }
+.pin { position: sticky; top: 0; height: var(--H); display: flex; align-items: center; padding: 0 var(--pad) }
+.words { width: min(40vw, 620px) }
+.words > p { text-wrap: pretty; max-width: 25em; margin-top: 1.1em; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.85 }
+.left .words { margin-left: 5vw } .right .words { margin-left: auto; margin-right: 2vw }
+.scene, .credits { color: #16233F } .dark { color: #fff }
+.dark p { color: rgba(255,255,255,.78) } .scene:not(.dark) p { color: rgba(22,35,63,.82) }
+.wide .pin { align-items: flex-end; padding-bottom: calc(var(--H) * .115) }
+.wide .words { width: min(70vw, 1180px); margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 5vw }
+.wide h2 { --fs: clamp(38px, 4.2vw, 70px) } .wide p { margin: 0 0 .6em; max-width: 22em }
+
+/* 手机：内部一律按 402 × 874 点排，整体缩放 */
+.phone { position: absolute; left: 0; top: 0; width: 424px; height: 896px; margin: -448px 0 0 -212px; border-radius: 66px; background: #0A0B0E; will-change: transform; visibility: hidden;
+  box-shadow: inset 0 0 0 2px #3C4048, inset 0 0 0 5px #17191E, 0 50px 90px -30px rgba(6, 18, 48, .42) }
+.phone > i { position: absolute; z-index: -1; width: 4px; background: #2A2D34; border-radius: 2px }
+.k1 { left: -3px; top: 168px; height: 32px } .k2 { left: -3px; top: 232px; height: 62px } .k3 { left: -3px; top: 310px; height: 62px } .k4 { right: -3px; top: 262px; height: 98px }
+.screen { position: absolute; inset: 11px; border-radius: 55px; overflow: hidden; background: #000; transform: translateZ(0) }
+.screen > * { position: absolute; left: 0; top: 0 }
+.s { width: 402px; height: 874px; transform-origin: 0 0; will-change: transform, opacity }
+.black { background: #000 }
+.listen i { position: absolute; left: 12px; top: 152px; width: 378px; height: 250px; background: #CFCDCA; filter: blur(5px) }
+.pic { overflow: hidden; background: #000 } .pic img { display: block; width: 100%; height: 100%; object-fit: cover }
+.controls { width: 874px; height: 402px }
+.disc { width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.26); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px) }
+.island { left: 139px; top: 13px; width: 124px; height: 36px; border-radius: 18px; background: #000 }
+.danmaku { position: absolute; inset: 0; width: 100%; height: 100% }
+
+/* 播放键 */
+.tri { position: fixed; z-index: 5; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; will-change: transform; touch-action: manipulation; border-radius: 30% }
+.tri > svg:first-child { width: 100%; height: 100%; display: block; overflow: visible }
+.tri:focus-visible { outline-offset: -6px }
+.ticks { position: absolute; left: 88%; top: -24%; width: 88%; height: 88%; overflow: visible; pointer-events: none }
+.ticks path { stroke-dasharray: 1; stroke-dashoffset: 0; transform-origin: 600px 400px; transition: transform .7s var(--out), opacity .3s }
+.tri.away .ticks path { transform: scale(.55); opacity: 0 }
+.tri.big:hover .ticks path { transform: scale(1.1) }
+.js:not(.ready) .tri, .js:not(.ready) .girl { visibility: hidden }
+
+/* 进度条 */
+.player { position: fixed; z-index: 4; inset: auto 0 0; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 var(--pad) env(safe-area-inset-bottom); color: #16233F; opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s, color .5s }
+.player.show { opacity: 1; visibility: visible } .player.dark { color: #fff }
+.pp { width: 44px; height: 44px; margin-left: -12px; flex: none } .pp svg { width: 24px; display: block; margin: auto; fill: currentColor }
+.pp .b, .playing .pp .a { display: none } .playing .pp .b { display: block }
+.bar { position: relative; flex: 1; height: 44px; cursor: pointer; touch-action: none }
+.track { position: absolute; inset: 20.5px 0 auto; height: 3px; display: flex; gap: 5px }
+.track i { height: 3px; border-radius: 2px; background: linear-gradient(currentColor, currentColor) 0/calc(var(--f, 0) * 100%) no-repeat color-mix(in srgb, currentColor 24%, transparent); transition: height .3s, margin .3s }
+.bar:hover .track i { height: 5px; margin-top: -1px }
+.bar output { position: absolute; bottom: 36px; font-size: 13px; font-weight: 600; white-space: nowrap; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .25s }
+.bar:hover output, .bar.drag output { opacity: 1 }
+
+/* 片尾 */
+.credits { padding: calc(var(--H) * .42) var(--pad) calc(var(--H) * .5) }
+.credits h2 { --fs: clamp(40px, 5vw, 80px) } .credits h2 .ln { justify-content: center; gap: .16em; margin-bottom: 12vh }
+.credits dl { max-width: 900px; margin: 0 auto 13vh } .credits dl:last-child { margin-bottom: 0 }
+.credits dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 11px 0; font-size: clamp(17px, 1.6vw, 23px); line-height: 1.65 }
+.credits dt { text-align: right; color: rgba(255,255,255,.56) } .credits dd { font-weight: 500 }
+.credits a { text-decoration-color: rgba(255,255,255,.35) } .credits a:hover { text-decoration-color: currentColor }
+
+/* 下载 */
+.get { min-height: var(--H); display: flex; align-items: center; padding: 100px var(--pad) 40px }
+.get .words { width: min(48vw, 700px); margin-left: 4vw }
+.get h2 { --fs: clamp(44px, 5.4vw, 92px) }
+.doors { list-style: none; margin-top: 3.4vh; border-top: 3px solid var(--line) }
+.doors li { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--line); min-height: 108px }
+.doors a { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; text-decoration: none; transition: transform .6s var(--out) }
+.doors a:hover { transform: translateX(12px) }
+.doors b { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.2; letter-spacing: -.015em }
+.doors span { font-size: 14px; color: var(--soft); margin-top: 3px }
+.qr { width: 84px; height: 84px; margin: 12px 0; background: #fff; border-radius: 12px; padding: 4px } .qr svg { display: block; fill: #0B1C40 }
+.side { margin-top: 2.2vh; max-width: 36em !important; font-size: 15px !important; line-height: 1.8 !important }
+.side button { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px }
+footer { margin-top: 4vh; max-width: 38em; font-size: 13px; line-height: 1.8; color: var(--ink); opacity: .78 }
+
+@media (max-width: 820px) {
+  .nav nav { gap: 20px } .nav nav a:first-child { display: none }
+  .hero h1 svg { --z: min(38vw, 22vh); top: 11.5% } .hero .qing { left: calc(50% - var(--z) - 2px) } .hero .li { right: calc(50% - var(--z) - 2px) }
+  .hero .say { left: 0; right: 0; text-align: center; top: calc(11.5% + min(38vw, 22vh) + 14px); font-size: 16px; line-height: 1.7 }
+  .hero .go { right: 0; left: 0; width: auto; flex-direction: row; justify-content: center; align-items: center; gap: 18px; top: calc(11.5% + min(38vw, 22vh) + 90px); padding: 0 }
+  h2 { --fs: clamp(40px, 12.4vw, 76px) } .pin, .wide .pin { align-items: flex-start; padding: calc(var(--H) * .105) 24px 0 }
+  .words, .wide .words { width: 100%; margin: 0 !important; display: block } .words > p, .wide p { margin-top: .7em; max-width: 30em; font-size: 16px; line-height: 1.7 }
+  .wide h2 { --fs: clamp(40px, 12.4vw, 76px) }
+  .player { height: calc(34px + env(safe-area-inset-bottom)); padding-inline: 20px } .pp { display: none } .bar { height: 34px } .track { top: 15.5px }
+  .credits dl > div { gap: 20px } .credits h2 .ln { margin-bottom: 8vh }
+  .get { align-items: flex-start; padding: 92px 24px 0; min-height: 0 } .get .words { width: 100%; } .qr { display: none } .doors li { min-height: 92px }
+}
+@media (max-height: 760px) and (min-width: 821px) { .get h2 { --fs: 56px } .doors li { min-height: 88px } .qr { width: 68px; height: 68px } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important } }

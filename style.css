@@ -152,7 +152,6 @@ h2 svg.comma { margin-right: calc(var(--fs) * -.5) }
 .doors span { font-size: 14px; color: var(--soft); margin-top: 3px }
 .qr { width: 84px; height: 84px; margin: 12px 0; background: #fff; border-radius: 12px; padding: 4px } .qr svg { display: block; fill: #0B1C40 }
 .side { margin-top: 2.2vh; max-width: 36em !important; font-size: 15px !important; line-height: 1.8 !important }
-.side button { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px }
 footer { margin-top: 4vh; max-width: 38em; font-size: 13px; line-height: 1.8; color: var(--ink); opacity: .78 }
 
 @media (max-width: 820px) {

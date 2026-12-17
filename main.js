@@ -376,11 +376,6 @@
   }
 
   // ---- 其他小事 ----
-  $('#copy').addEventListener('click', async e => {
-    const b = e.currentTarget, text = b.textContent
-    try { await navigator.clipboard.writeText(b.dataset.url); b.textContent = '订阅源已复制，粘贴' } catch { prompt('订阅源地址', b.dataset.url); return }
-    setTimeout(() => { b.textContent = text }, 2200)
-  })
   for (const a of $$('a[href="#top"], a[href="#get"]')) a.addEventListener('click', e => { e.preventDefault(); stop(); const n = a.hash === '#get' ? GET : HERO; scrollTo({ top: spots[n].T, behavior: 'auto' }) })
 
   paint(); nightly.addEventListener('change', paint)

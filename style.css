@@ -57,6 +57,11 @@ main { position: relative; z-index: 2 }
 .nav nav a { text-decoration: none; padding: 8px 0; background: linear-gradient(currentColor, currentColor) 0 80%/0 1.5px no-repeat; transition: background-size .5s var(--out) }
 .nav nav a:hover { background-size: 100% 1.5px }
 
+/* 公告条：在首屏最上面，跟着首屏滚走；顶栏在首屏时让到它下面 */
+.notice { position: absolute; z-index: 7; inset: 0 0 auto; display: flex; justify-content: center; align-items: center; min-height: calc(44px + env(safe-area-inset-top)); padding: calc(8px + env(safe-area-inset-top)) var(--pad) 8px; background: #0A46CE; color: #fff; font-size: clamp(13px, 3.5vw, 15px); font-weight: 600; line-height: 1.5; text-align: center; text-decoration: none }
+.notice span { text-decoration: underline; text-decoration-color: rgb(255 255 255 / .5) } .notice:hover span { text-decoration-color: #fff }
+.nav.top { padding-top: calc(54px + env(safe-area-inset-top)) }
+
 /* 首屏 */
 .hero { position: relative; height: var(--H); min-height: 560px }
 .hero h1 svg { position: absolute; width: var(--z); height: var(--z); top: 17%; overflow: visible; --z: min(23vw, 40vh) }

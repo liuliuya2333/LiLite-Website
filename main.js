@@ -23,7 +23,7 @@
     label: $('.bar output'), pp: $('.pp'), theme: $('meta[name=theme-color]'),
   }
   const scenes = $$('[data-scene]')
-  const HERO = 0, HOME = 1, VIDEO = 2, FULL = 3, LISTEN = 4, LIVE = 5, COMMENTS = 6, CREDITS = 7, GET = 8
+  const HERO = 0, HOME = 1, VIDEO = 2, FULL = 3, LISTEN = 4, LIVE = 5, COMMENTS = 6, CREDITS = 7, PLANS = 8, GET = 9
   const dark = scenes.map(s => s.classList.contains('dark'))
 
   // ---- 颜色 ----
@@ -34,12 +34,12 @@
     root.classList.toggle('night', night)
     sky = hex(night ? '#0C1438' : '#DDF0FC')
     const g = h => hex(h)
-    grounds = [sky, g('#F3F7FA'), g('#E9E2D8'), g('#0D0805'), g('#D3D0CC'), g('#12173B'), g('#FBEAE6'), g('#080B14'), sky]
+    grounds = [sky, g('#F3F7FA'), g('#E9E2D8'), g('#0D0805'), g('#D3D0CC'), g('#12173B'), g('#FBEAE6'), g('#080B14'), sky, sky]
     last.y = -1
   }
 
   // ---- 尺寸 ----
-  let W, H, small, spots, max, girl, heroTri, getTri, dpr
+  let W, H, small, spots, max, girl, heroTri, getTri, perch, dpr
   function measure() {
     const same = W === root.clientWidth && H === el.stage.clientHeight
     W = root.clientWidth; H = el.stage.clientHeight; small = W <= 820
@@ -63,6 +63,8 @@
     heroTri = { x: W / 2 + 10 * u1, y: H - girl.show + girl.low - tri * .55, s: tri / 200 }
     const f = girl.fs
     getTri = { x: girl.fx + 10 * u1 * f, y: H - girl.show * f - tri * f * .55, s: tri * f / 200 }
+    const step = $('.perch').getBoundingClientRect()   // 三个版本那一幕，播放键落在标题旁边
+    perch = { x: step.left + step.width / 2, y: step.top + top + step.height / 2, s: step.width / 200 }
     dpr = Math.min(devicePixelRatio || 1, 2)
     if (!same) { el.canvas.width = W * dpr; el.canvas.height = H * dpr; seed() }
     $('.get .words').style.paddingBottom = small ? girl.show * f + tri * f * 1.25 + 'px' : ''
@@ -190,17 +192,18 @@
         const go = k(tap, .28, .62); if (go > 0) { q = hop(centre, bar, go, H * .06); r = io(go) * 360 }
         disc = 1 - k(tap, .22, .36)
         el.disc.style.scale = 1 + 1.5 * out(k(tap, .22, .36))
-      } else if (u < 7.35) q = bar
-      else { const t = k(u, 7.35, 7.98); q = hop(bar, { ...getTri, y: getTri.y + f * .8 - lift + spots[GET].L * (u >= GET ? 1 - hold : 1) }, t, H * .12); r = io(t) * -360 }
+      } else if (u < PLANS - .65) q = bar
+      else if (u < GET - .65) { const t = k(u, PLANS - .65, PLANS - .02); q = hop(bar, { ...perch, y: perch.y - y }, t, H * .1); r = io(t) * 360 }
+      else { const t = k(u, GET - .65, GET - .02); q = hop({ ...perch, y: perch.y - y }, { ...getTri, y: getTri.y + f * .8 - lift + spots[GET].L * (u >= GET ? 1 - hold : 1) }, t, H * .12); r = io(t) * -360 }
     }
     if (tapAt) { const d = (now - tapAt) / 520; if (d >= 1) tapAt = 0; else q.s *= 1 - .16 * Math.sin(Math.PI * out(clamp(d))) }
     set(el.disc, `translate(${201 - 37}px,${175 - 37}px)`, u > 1.7 && u < 3 ? disc : 0)
     if (u < 2) el.disc.style.scale = 1
-    const big = u < .05 || u > 7.97
+    const big = u < .05 || Math.abs(u - PLANS) < .03 || u > GET - .03
     el.tri.classList.toggle('away', !big); el.tri.classList.toggle('big', big)
     const s = q.s * intro.tri
     set(el.tri, `translate(${q.x.toFixed(2)}px,${(q.y - intro.drop * H).toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${Math.max(.001, s).toFixed(4)})`)
-    const lively = u < 1.1 || u > 7.6
+    const lively = u < 1.1 || u > GET - .4
     el.tri.style.pointerEvents = lively ? 'auto' : 'none'
     el.tri.tabIndex = lively ? 0 : -1
   }
@@ -209,12 +212,12 @@
   const look = { x: 0, y: 0, tx: 0, ty: 0 }
   function drawGirl(w, now) {
     const { u } = w
-    const first = u < 4, away = first ? io(k(u, .04, .62)) : 1 - back(k(u, 7.3, 7.97))
+    const first = u < 4, away = first ? io(k(u, .04, .62)) : 1 - back(k(u, GET - .7, GET - .03))
     const s = first ? 1 : girl.fs, x = first ? W / 2 : girl.fx
     const sink = away * girl.show * 1.06 * s + intro.girl * girl.show * 1.1
-    const rest = u > 7 ? spots[GET].L * (u >= GET ? 1 - w.hold : 1) : 0
+    const rest = u > GET - 1 ? spots[GET].L * (u >= GET ? 1 - w.hold : 1) : 0
     const tilt = look.x * 1.6 + (still.matches ? 0 : Math.sin(now / 2100) * .6)
-    const hidden = first ? away >= .999 : u < 7.3
+    const hidden = first ? away >= .999 : u < GET - .7
     el.girl.style.visibility = hidden ? 'hidden' : 'visible'
     // 宽度中心对准脸，高度只露出 viewBox 的前 560
     if (!hidden) set(el.girl, `translate(${(x - girl.w / 2 + look.x * 7).toFixed(2)}px,${(H - girl.h - (girl.show - girl.h) + sink + rest + (first ? girl.low : 0) - lift + look.y * 5).toFixed(2)}px) rotate(${tilt.toFixed(3)}deg) scale(${s.toFixed(4)})`)
@@ -281,7 +284,7 @@
     cuts.forEach((c, n) => { const d = document.createElement('i'); d.style.flex = `${Math.max(.001, (cuts[n + 1] ?? 1) - c)} 1 0`; el.track.append(d) })
   }
   function drawBar(w, y) {
-    const pr = progress(y), show = (w.u > 2 || (w.i === VIDEO && w.hold > .45)) && w.u < 7.6
+    const pr = progress(y), show = (w.u > 2 || (w.i === VIDEO && w.hold > .45)) && w.u < PLANS - .6
     el.player.classList.toggle('show', show)
     if (show) [...el.track.children].forEach((d, n) => d.style.setProperty('--f', k(pr, cuts[n], cuts[n + 1] ?? 1).toFixed(4)))
     const v = Math.round(pr * 100); if (el.bar._v !== v) { el.bar.setAttribute('aria-valuenow', v); el.bar._v = v }
@@ -309,8 +312,8 @@
   function stop() { if (!playing) return; playing = false; el.player.classList.remove('playing'); el.pp.setAttribute('aria-label', '播放') }
   function step(dt) {
     const w = where(auto), s = spots[w.i], moving = w.u !== w.i || w.i === HERO
-    const want = moving ? (spots[w.i + 1].T - s.T - s.L) / 2.1 : w.i === CREDITS ? H * .2 : s.L / (w.i === FULL ? 4.6 : 3.4)
-    speed += (want - speed) * (1 - Math.exp(-dt * 4))
+    const want = moving ? (spots[w.i + 1].T - s.T - s.L) / 2.1 : w.i === CREDITS ? H * .2 : w.i === PLANS ? Math.max(s.L / 6, H * .03) : s.L / (w.i === FULL ? 4.6 : 3.4)
+    speed += (want - speed) * (1 - Math.exp(-dt * (w.i === PLANS && !moving ? 14 : 4)))   // 三张卡要看清楚，早点慢下来
     auto = Math.min(max, auto + speed * dt)
     scrollTo(0, auto)
     if (auto >= max) stop()
@@ -368,15 +371,15 @@
     if (tone !== lum) { tone = lum; el.nav.classList.toggle('dark', lum); el.player.classList.toggle('dark', lum) }
     el.nav.classList.toggle('top', u < .35)
     if (Math.abs(cur - last.y) > .5 && last.y >= 0) down = cur > last.y
-    el.nav.classList.toggle('gone', down && u > 6.7 && !(u >= GET && hold === 0 && !small))
+    el.nav.classList.toggle('gone', (down && u > 6.7 && !(u >= GET && hold === 0 && !small) && Math.abs(cur - spots[PLANS].T) > 2) || (i === PLANS && hold > .04 && u < GET - .2))   // 从顶栏跳到 Pro 或下载时，顶栏留着；三张卡从顶上滚过去时，顶栏让开
     const h = i === HERO ? 1 - k(t, .12, .42) : 0
     if (el.hero._h !== h) { el.hero.style.opacity = h; el.hero.style.visibility = h ? 'visible' : 'hidden'; el.hero._h = h }
     const near = Math.round(u)
-    scenes.forEach((s, n) => { const on = n === near && Math.abs(u - n) < (n >= CREDITS ? .55 : .34); if (s._on !== on) { s.classList.toggle('on', on); s._on = on } })
+    scenes.forEach((s, n) => { const on = n === PLANS ? u > n - .55 && u < GET : n === near && Math.abs(u - n) < (n >= CREDITS ? .55 : .34); if (s._on !== on) { s.classList.toggle('on', on); s._on = on } })
   }
 
   // ---- 其他小事 ----
-  for (const a of $$('a[href="#top"], a[href="#get"]')) a.addEventListener('click', e => { e.preventDefault(); stop(); const n = a.hash === '#get' ? GET : HERO; scrollTo({ top: spots[n].T, behavior: 'auto' }) })
+  for (const a of $$('a[href="#top"], a[href="#plans"], a[href="#get"]')) a.addEventListener('click', e => { e.preventDefault(); stop(); const n = { '#plans': PLANS, '#get': GET }[a.hash] ?? HERO; scrollTo({ top: Math.ceil(spots[n].T), behavior: 'auto' }) })
 
   paint(); nightly.addEventListener('change', paint)
   measure(); cur = clamp(scrollY, 0, max)

@@ -204,7 +204,7 @@ h2 svg.comma { margin-right: calc(var(--fs) * -.5) }
 .get h2 { --fs: clamp(44px, 5.4vw, 92px) }
 .doors { list-style: none; margin-top: 3.4vh; border-top: 3px solid var(--line) }
 .doors li { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--line); min-height: 108px }
-.doors a { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; text-decoration: none; transition: transform .6s var(--out) }
+.doors a { flex: 1; align-self: stretch; padding-block: 12px; display: flex; flex-direction: column; justify-content: center; text-decoration: none; transition: transform .6s var(--out) }
 .doors a:hover { transform: translateX(12px) }
 .doors b { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.2; letter-spacing: -.015em }
 .doors span { font-size: 14px; color: var(--soft); margin-top: 3px }
@@ -216,7 +216,7 @@ footer { margin-top: 4vh; max-width: 38em; font-size: 13px; line-height: 1.8; co
   .nav nav { gap: 20px } .nav nav a:first-child { display: none }
   .hero h1 svg { --z: min(38vw, 22vh); top: 11.5% } .hero .qing { left: calc(50% - var(--z) - 2px) } .hero .li { right: calc(50% - var(--z) - 2px) }
   .hero .say { left: 0; right: 0; text-align: center; top: calc(11.5% + min(38vw, 22vh) + 14px); font-size: 16px; line-height: 1.7 }
-  .hero .go { right: 0; left: 0; width: auto; flex-direction: row; justify-content: center; align-items: center; gap: 18px; top: calc(11.5% + min(38vw, 22vh) + 90px); padding: 0 }
+  .hero .go { right: 0; left: 0; width: auto; flex-direction: row; justify-content: center; align-items: center; gap: 18px; top: calc(11.5% + min(38vw, 22vh) + 90px); padding: 0 } .hero .go .btn { padding-inline: 20px } .hero .go .plain { padding-inline: 4px }
   h2 { --fs: clamp(40px, 12.4vw, 76px) } .pin, .wide .pin { align-items: flex-start; padding: calc(var(--H) * .105) 24px 0 }
   .words, .wide .words { width: 100%; margin: 0 !important; display: block } .words > p, .wide p { margin-top: .7em; max-width: 30em; font-size: 16px; line-height: 1.7 }
   .wide h2 { --fs: clamp(40px, 12.4vw, 76px) }
@@ -224,6 +224,6 @@ footer { margin-top: 4vh; max-width: 38em; font-size: 13px; line-height: 1.8; co
   .credits dl > div { gap: 20px } .credits h2 .ln { margin-bottom: 8vh }
   .get { align-items: flex-start; padding: 92px 24px 0 } .get .words { width: 100%; } .qr { display: none } .doors li { min-height: 92px }
 }
-@media (max-width: 350px) { .nav nav { gap: 14px } }
+@media (max-width: 358px) { .nav nav { gap: 14px } .hero .say { font-size: 14px } .hero .go { gap: 10px } }
 @media (max-height: 760px) and (min-width: 821px) { .get h2 { --fs: 56px } .doors li { min-height: 88px } .qr { width: 68px; height: 68px } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important } }

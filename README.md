@@ -4,6 +4,7 @@
 
 - 改文案：编辑 `src/index.html`，运行 `node build.mjs` 生成 `index.html`。不要直接改 `index.html`。
 - 改价格和权益：都在 `src/index.html` 的 `plans` 那一节，三张卡依次是免费、Pro、股东版，后一张只写比前一张多的东西。Pro 功能的名字照 App 里的 `ProFeature`，价格和会员待遇照爱发电商品页，特价结束或调价时要跟着改。每条尽量八个字以内，手机上是两列。
+- 支持哪些设备：首屏那句、`<meta>` 描述和下载区三行（iPhone 和 iPad、Mac、Apple TV）要一起改，系统要求照各工程的最低版本。Mac 的链接固定指向 LiLite-Mac 的最新发布，发新版不用动；Apple TV 只给 Pro 和股东版。
 - 卡角的图标：`img/icon-*.webp`，从 App 的 `AltIcons.xcassets` 缩到 200 像素。手机上不显示。
 - 标题里用了新字：先重新生成字形。`glyphs.swift` 的文字参数要包含全部标题用字：
 

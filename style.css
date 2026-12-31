@@ -73,8 +73,6 @@ main { position: relative; z-index: 2 }
 .btn:hover { transform: rotate(-2.5deg) scale(1.04); background: var(--line); color: #fff }
 .btn:active { transform: scale(.96); transition-duration: .1s }
 .btn.plain { border-color: transparent; background: none; color: var(--ink); padding-left: 2px; font-weight: 600; text-decoration: underline }
-.btn.off, .btn.off:hover { transform: none; background: #E4E9F2; border-color: #A9B4C8; color: #66738C; cursor: default; white-space: nowrap }
-.wait { text-wrap: balance; font-size: 14px; line-height: 1.6; color: var(--ink) } .wait b, .wait a { display: block } .wait a { color: inherit; margin-top: 4px }
 .btn.plain:hover { transform: none; color: var(--p3) }
 .js .hero h1 path, .js .hero h1 rect { stroke-dasharray: 1 }
 
@@ -218,8 +216,7 @@ footer { margin-top: 4vh; max-width: 38em; font-size: 13px; line-height: 1.8; co
   .nav nav { gap: 20px } .nav nav a:first-child { display: none }
   .hero h1 svg { --z: min(38vw, 22vh); top: 11.5% } .hero .qing { left: calc(50% - var(--z) - 2px) } .hero .li { right: calc(50% - var(--z) - 2px) }
   .hero .say { left: 0; right: 0; text-align: center; top: calc(11.5% + min(38vw, 22vh) + 14px); font-size: 16px; line-height: 1.7 }
-  .hero .go { right: 0; left: 0; width: auto; flex-direction: row; justify-content: center; align-items: center; gap: 18px; top: calc(11.5% + min(38vw, 22vh) + 90px); padding: 0; flex-wrap: wrap; row-gap: 10px }
-  .wait { width: 100%; padding: 0 24px; text-align: center; font-size: 13px }
+  .hero .go { right: 0; left: 0; width: auto; flex-direction: row; justify-content: center; align-items: center; gap: 18px; top: calc(11.5% + min(38vw, 22vh) + 90px); padding: 0 }
   h2 { --fs: clamp(40px, 12.4vw, 76px) } .pin, .wide .pin { align-items: flex-start; padding: calc(var(--H) * .105) 24px 0 }
   .words, .wide .words { width: 100%; margin: 0 !important; display: block } .words > p, .wide p { margin-top: .7em; max-width: 30em; font-size: 16px; line-height: 1.7 }
   .wide h2 { --fs: clamp(40px, 12.4vw, 76px) }

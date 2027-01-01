@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>换到新版轻哩</title>
+<meta name="theme-color" content="#DDF0FC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1438" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="换到新版轻哩">
+<meta property="og:url" content="https://www.liuliu.life/upgrade">
+<meta property="og:image" content="https://www.liuliu.life/img/og.jpg">
+<link rel="canonical" href="https://www.liuliu.life/upgrade">
+<link rel="icon" href="/img/icon-180.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<style>
+  :root { color-scheme: light dark; --sky: #DDF0FC; --ink: #0B2A66; --soft: #31507F; --card: #fff; --line: rgba(11,42,102,.12) }
+  @media (prefers-color-scheme: dark) { :root { --sky: #0C1438; --ink: #EDF3FF; --soft: #B6C4E6; --card: #152150; --line: rgba(237,243,255,.14) } }
+  * { box-sizing: border-box; margin: 0; padding: 0 }
+  body { background: var(--sky); color: var(--ink); font: 400 17px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased }
+  main { max-width: 760px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 20px 72px }
+  .home { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 600 }
+  .home img { width: 36px; height: 36px; border-radius: 9px; display: block }
+  article { margin-top: 24px; background: var(--card); border-radius: 24px; padding: clamp(24px, 5vw, 44px) }
+  h1 { font-size: clamp(23px, 4.6vw, 30px); line-height: 1.35; font-weight: 700; margin-bottom: 22px; text-wrap: balance }
+  section + section { margin-top: 30px; padding-top: 30px; border-top: 1px solid var(--line) }
+  h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 19px; line-height: 1.4; font-weight: 600; margin-bottom: 8px }
+  h2 span { font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap }
+  p { color: var(--soft); margin-bottom: 12px; text-wrap: pretty }
+  ol { list-style: none; counter-reset: step; margin-top: 4px }
+  li { counter-increment: step; position: relative; padding-left: 50px; min-height: 34px; color: var(--soft); text-wrap: pretty }
+  li + li { margin-top: 22px }
+  li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--ink); font-weight: 600; line-height: 34px; text-align: center }
+  li b { display: block; color: var(--ink); font-weight: 600 }
+  li a { color: var(--ink); text-underline-offset: .22em }
+  .go { display: block; margin: 16px 0 0; padding: 13px 20px; border-radius: 16px; background: #0B6FD6; color: #fff; font-weight: 600; text-align: center; text-decoration: none }
+  .go.quiet { background: var(--sky); color: var(--ink) }
+  .go:active { opacity: .8 }
+  :focus-visible { outline: 3px solid #1590FF; outline-offset: 4px; border-radius: 6px }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/"><img src="/img/icon-180.png" alt="">轻哩 LiLite</a>
+  <article>
+<h1>旧版不再更新，换到新版</h1>
+<section>
+<h2>免费版 Lilite</h2>
+<p>看视频、直播、弹幕、投屏、缓存都免费。AI、插件、主题等高级功能再送 7&nbsp;天。</p>
+<a class="go" href="https://testflight.apple.com/join/AkRxZ8yk">加入 TestFlight</a>
+</section>
+<section>
+<h2>轻哩 Pro<span>49.90 元</span></h2>
+<p>一次付款，永久使用。高级功能全开，还能用 Apple TV 版。付款后打开爱发电私信里的专属链接安装。</p>
+<a class="go quiet" href="https://afdian.com/a/LiLite?tab=shop">去爱发电</a>
+</section>
+<section>
+<h2>带走登录和设置</h2>
+<ol>
+<li><b>在旧版导出</b>设置里搜「本地数据包」，填一个至少 10 位的密码，点「导出数据包」。</li>
+<li><b>在新版导入</b>装好新版，到同一处选刚才的文件，输入密码。</li>
+<li><b>删掉旧版</b>先确认登录和设置都在。</li>
+</ol>
+</section>
+<section>
+<h2>已经买过 Pro 或股东版</h2>
+<p>不用再买，也不用装免费版。打开购买时收到的专属链接，安装「轻哩Pro」。</p>
+</section>
+  </article>
+</main>
+</body>
+</html>
